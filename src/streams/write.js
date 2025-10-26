@@ -1,5 +1,15 @@
+import { createWriteStream } from 'node:fs';
+
 const write = async () => {
-  // Write your code here
+  const fileToWrite = createWriteStream('src/streams/files/fileToWrite.txt');
+
+  process.stdin.on('data', (chunk) => {
+    fileToWrite.write(chunk);
+  });
+
+  process.stdin.on('end', () => {
+    fileToWrite.end();
+  });
 };
 
 await write();
